@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://www.kpruthvi.com/">
   <meta property="og:title" content="Pruthvi Kauticwar - Pega Architect">
   <meta property="og:description"
-    content="Pega Architect building useful tools. Explore my projects: Resume Builder, Portfolio Builder, Textsy, and more.">
+    content="Pega Architect building useful tools. Explore my projects: Textsy, Unit Converter, and more.">
 
   <title>Pruthvi Kauticwar - Pega Architect</title>
 
@@ -519,19 +519,8 @@
     /* Builds Section */
     .builds__grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
-    }
-
-    /* Last 2 cards center in bottom row */
-    .build-card:nth-child(4),
-    .build-card:nth-child(5) {
-      grid-column: span 1;
-    }
-
-    .builds__grid::after {
-      content: '';
-      grid-column: span 1;
     }
 
     .build-card {
@@ -1346,30 +1335,6 @@
   <script>
     // All tools data - ordered by feature richness
     const tools = [
-      {
-        name: 'Ledger MCP',
-        desc: 'A privacy-first financial AI assistant powered by the Model Context Protocol (MCP). Features a universal PDF/CSV parser and offline LLM integration.',
-        url: 'https://ledger-mcp.kpruthvi.com',
-        icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
-      },
-      {
-        name: 'Quick Resume',
-        desc: 'Generate ATS-friendly resumes with real-time scoring and job description matching. Your data never leaves your browser.',
-        url: 'https://resume.kpruthvi.com',
-        icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="14" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/>'
-      },
-      {
-        name: 'Portfolio Builder',
-        desc: 'Build a clean developer portfolio in minutes. Fill in your details, pick a theme, and download a ready-to-host ZIP file.',
-        url: 'https://portfolio-builder.kpruthvi.com',
-        icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
-      },
-      {
-        name: 'Pocket Ledger',
-        desc: 'Track your expenses privately. All data stays in your browser. No accounts, no cloud sync, just simple expense tracking.',
-        url: 'https://expense.kpruthvi.com',
-        icon: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'
-      },
       {
         name: 'Textsy',
         desc: 'Transform text instantly. Case conversion, encoding, formatting, and more. A Swiss Army knife for text.',

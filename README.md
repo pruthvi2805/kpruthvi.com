@@ -28,11 +28,8 @@ A meticulously crafted personal hub that serves as the central gateway to my web
 
 | Tool | Description | Link |
 |------|-------------|------|
-| **Portfolio Builder** | Build developer portfolios in minutes. Fill details, pick theme, download ZIP. | [Visit](https://portfolio-builder.kpruthvi.com) |
-| **Resume Builder** | ATS-friendly resumes with real-time scoring and job matching. | [Visit](https://resume.kpruthvi.com) |
-| **Converter** | 100+ unit conversions. Length, weight, temperature, currency. | [Visit](https://convert.kpruthvi.com) |
 | **Textsy** | Swiss Army knife for text—case conversion, encoding, formatting. | [Visit](https://text.kpruthvi.com) |
-| **Expense Tracker** | Track expenses privately. All data stays in your browser. | [Visit](https://expense.kpruthvi.com) |
+| **Unit Converter** | 150+ unit conversions. Length, weight, temperature, currency. | [Visit](https://convert.kpruthvi.com) |
 
 ---
 
@@ -183,11 +180,8 @@ The Pages Function at `/api/contact` handles contact form submissions, validates
 
 Each tool lives in its own repository:
 
-- [portfolio-builder](https://github.com/pruthvi2805/portfolio-builder) — Portfolio generator
-- [resume-builder](https://github.com/pruthvi2805/resume-builder) — Resume generator
 - [converter](https://github.com/pruthvi2805/converter) — Unit converter
 - [textsy](https://github.com/pruthvi2805/textsy) — Text manipulation
-- [expense-tracker](https://github.com/pruthvi2805/expense-tracker) — Expense tracking
 
 ---
 
