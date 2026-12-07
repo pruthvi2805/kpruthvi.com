@@ -22,7 +22,7 @@ Every UI change, new page, or new tool in this repository MUST follow the `kprut
 - Header left: Solid `32x32` `8px`-radius `PK` monogram (`--color-accent` background, `--color-accent-contrast` text).
   - On `kpruthvi.com` and `portfolio.kpruthvi.com`: `PK` `Pruthvi Kauticwar`
   - On browser tools: `PK` `<Tool Name>` `· by kpruthvi.com` (linking to `https://www.kpruthvi.com`)
-- Header right: Cross-site links (`Hub`, `Portfolio`, `Textsy`, `Convert`, `Contact`) + theme toggle.
+- Header right: Only the current site's own navigation/controls + theme toggle (keep cross-site links in the footer).
 - Footer: `© 2026 Pruthvi Kauticwar · kpruthvi.com` with links to sibling sites.
 
 ## 5. Forbidden Patterns (Anti-Slop)
