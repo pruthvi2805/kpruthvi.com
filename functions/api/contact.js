@@ -32,25 +32,17 @@ export async function onRequest(context) {
     return jsonResponse({ error: "Invalid JSON payload" }, 400, request);
   }
 
-  const name = normalizeText(data.name, MAX_NAME_LENGTH);
-  const email = normalizeEmail(data.email);
-  const message = normalizeMessage(data.message, MAX_MESSAGE_LENGTH);
-  const website = normalizeText(data.website, 500);
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return jsonResponse({ error: "Invalid JSON payload" }, 400, request);
+  }
 
-  if (website) {
+  const validation = validateContactPayload(data);
+  if (validation.honeypot) {
     return jsonResponse({ success: true, message: "Message sent successfully!" }, 200, request);
   }
 
-  if (!name || !email || !message) {
-    return jsonResponse({ error: "All fields are required" }, 400, request);
-  }
-
-  if (name.length > MAX_NAME_LENGTH || email.length > MAX_EMAIL_LENGTH || message.length > MAX_MESSAGE_LENGTH) {
-    return jsonResponse({ error: "One or more fields are too long" }, 400, request);
-  }
-
-  if (!isValidEmail(email)) {
-    return jsonResponse({ error: "Please enter a valid email address" }, 400, request);
+  if (validation.error) {
+    return jsonResponse({ error: validation.error }, 400, request);
   }
 
   if (!env.RESEND_API_KEY) {
@@ -58,12 +50,44 @@ export async function onRequest(context) {
     return jsonResponse({ error: "Email service is not configured" }, 500, request);
   }
 
-  const emailSent = await sendEmail({ name, email, message, resendApiKey: env.RESEND_API_KEY });
+  const emailSent = await sendEmail({
+    ...validation.fields,
+    resendApiKey: env.RESEND_API_KEY,
+  });
   if (!emailSent) {
     return jsonResponse({ error: "Failed to send email. Please try again later." }, 500, request);
   }
 
   return jsonResponse({ success: true, message: "Message sent successfully!" }, 200, request);
+}
+
+function validateContactPayload(data) {
+  const website = normalizeText(data.website);
+  if (website) {
+    return { honeypot: true };
+  }
+
+  const name = normalizeText(data.name);
+  const email = normalizeEmail(data.email);
+  const message = normalizeMessage(data.message);
+
+  if (!name || !email || !message) {
+    return { error: "All fields are required" };
+  }
+
+  if (
+    name.length > MAX_NAME_LENGTH ||
+    email.length > MAX_EMAIL_LENGTH ||
+    message.length > MAX_MESSAGE_LENGTH
+  ) {
+    return { error: "One or more fields are too long" };
+  }
+
+  if (!isValidEmail(email)) {
+    return { error: "Please enter a valid email address" };
+  }
+
+  return { fields: { name, email, message } };
 }
 
 function handleOptions(request) {
@@ -131,22 +155,32 @@ function jsonResponse(data, status, request) {
 }
 
 async function sendEmail({ name, email, message, resendApiKey }) {
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${resendApiKey}`,
-    },
-    body: JSON.stringify({
-      from: `Portfolio Contact <${FROM_EMAIL}>`,
-      to: [TO_EMAIL],
-      reply_to: email,
-      subject: `Portfolio Contact: ${name}`,
-      html: buildEmailHtml({ name, email, message }),
-    }),
-  });
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${resendApiKey}`,
+      },
+      body: JSON.stringify({
+        from: `Portfolio Contact <${FROM_EMAIL}>`,
+        to: [TO_EMAIL],
+        reply_to: email,
+        subject: `Portfolio Contact: ${name}`,
+        html: buildEmailHtml({ name, email, message }),
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
 
-  return response.ok;
+    if (!response.ok) {
+      console.error(`Resend API error: ${response.status}`);
+    }
+
+    return response.ok;
+  } catch (error) {
+    console.error("Resend API request failed:", error);
+    return false;
+  }
 }
 
 function buildEmailHtml({ name, email, message }) {
@@ -169,15 +203,15 @@ function buildEmailHtml({ name, email, message }) {
   `;
 }
 
-function normalizeText(value, maxLength) {
+function normalizeText(value) {
   if (typeof value !== "string") {
     return "";
   }
 
-  return value.replace(/\s+/g, " ").trim().slice(0, maxLength);
+  return value.replace(/\s+/g, " ").trim();
 }
 
-function normalizeMessage(value, maxLength) {
+function normalizeMessage(value) {
   if (typeof value !== "string") {
     return "";
   }
@@ -185,8 +219,7 @@ function normalizeMessage(value, maxLength) {
   return value
     .replace(/\r\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, maxLength);
+    .trim();
 }
 
 function normalizeEmail(value) {
@@ -194,7 +227,7 @@ function normalizeEmail(value) {
     return "";
   }
 
-  return value.trim().toLowerCase().slice(0, MAX_EMAIL_LENGTH);
+  return value.trim().toLowerCase();
 }
 
 function isValidEmail(email) {
