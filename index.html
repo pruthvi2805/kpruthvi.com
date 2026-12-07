@@ -310,15 +310,12 @@
 
     /* Hero Section */
     .hero {
-      padding: 72px 0 80px;
+      padding: 64px 0 56px;
       border-bottom: 1px solid var(--color-border);
     }
 
-    .hero__grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
-      align-items: center;
+    .hero__content {
+      max-width: 680px;
     }
 
     .hero__role {
@@ -326,7 +323,7 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--color-accent);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero__name {
@@ -336,15 +333,15 @@
       color: var(--color-text);
       letter-spacing: -0.03em;
       line-height: 1.06;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero__bio {
       font-size: 17px;
       color: var(--color-text-secondary);
-      max-width: 48ch;
+      max-width: 52ch;
       line-height: 1.65;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero__ctas {
@@ -408,63 +405,7 @@
       background: var(--color-bg-alt);
     }
 
-    /* Hero Workbench Preview */
-    .workbench {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .workbench__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-bg-alt);
-      gap: 12px;
-    }
-
-    .workbench__tabs {
-      display: flex;
-      gap: 6px;
-    }
-
-    .workbench__tab {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--color-text-secondary);
-      cursor: pointer;
-      transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
-    }
-
-    .workbench__tab[aria-selected="true"] {
-      background: var(--color-surface);
-      color: var(--color-text);
-      border-color: var(--color-border);
-    }
-
-    .workbench__meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-text-muted);
-    }
-
-    .workbench__body {
-      padding: 20px;
-    }
-
-    .workbench__panel[hidden] {
-      display: none;
-    }
-
+    /* Unified Tool Card + Live Preview */
     .workbench__label {
       display: block;
       font-size: 12px;
@@ -482,7 +423,7 @@
       border: 1px solid var(--color-border);
       background: var(--color-bg);
       color: var(--color-text);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       transition: border-color 0.16s var(--ease);
     }
 
@@ -495,7 +436,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
     .workbench__row {
@@ -503,7 +443,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 8px;
       background: var(--color-bg-alt);
       border: 1px solid var(--color-border);
@@ -524,34 +464,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       text-align: right;
-    }
-
-    .workbench__footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--color-border);
-      font-size: 13px;
-    }
-
-    .workbench__status {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--color-text-muted);
-    }
-
-    .workbench__open {
-      font-weight: 500;
-      color: var(--color-accent);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .workbench__open:hover {
-      text-decoration: underline;
     }
 
     /* Sections */
@@ -598,17 +510,11 @@
       border: 1px solid var(--color-border);
       border-radius: 12px;
       padding: 24px;
-      text-decoration: none;
-      color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
-    }
-
-    .build-card:hover {
-      border-color: var(--color-accent);
+      box-shadow: var(--shadow-sm);
     }
 
     .build-card__top {
@@ -648,6 +554,11 @@
       line-height: 1.6;
     }
 
+    .build-card__preview {
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+    }
+
     .build-card__footer {
       display: flex;
       justify-content: space-between;
@@ -666,19 +577,20 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--color-accent);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 4px 2px;
+    }
+
+    .build-card__cta:hover {
+      text-decoration: underline;
     }
 
     .build-card__cta svg {
-      width: 15px;
-      height: 15px;
-      transition: transform 0.18s var(--ease);
-    }
-
-    .build-card:hover .build-card__cta svg {
-      transform: translateX(3px);
+      width: 14px;
+      height: 14px;
     }
 
     /* Principles Section */
@@ -789,12 +701,8 @@
 
     /* Responsive */
     @media (max-width: 900px) {
-      .hero__grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .principles__grid {
+      .principles__grid,
+      .builds__grid {
         grid-template-columns: 1fr;
       }
     }
@@ -894,94 +802,130 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero__grid">
-          <div class="hero__content">
-            <p class="hero__role">Pega Architect &amp; Browser Tool Builder</p>
-            <h1 class="hero__name">Pruthvi Kauticwar</h1>
-            <p class="hero__bio">
-              Architecting KYC compliance platforms for European banks by day. Building fast, privacy-first browser tools by night.
-            </p>
-            <div class="hero__ctas">
-              <a href="https://portfolio.kpruthvi.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                View Portfolio
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a href="#builds" class="btn btn--secondary">Explore Tools</a>
-            </div>
-          </div>
-
-          <!-- Interactive Tool Preview -->
-          <div class="workbench" aria-label="Interactive preview of browser tools">
-            <div class="workbench__bar">
-              <div class="workbench__tabs" role="tablist" aria-label="Tool preview">
-                <button class="workbench__tab" type="button" role="tab" aria-selected="true" aria-controls="panel-textsy" id="tab-textsy">Textsy</button>
-                <button class="workbench__tab" type="button" role="tab" aria-selected="false" aria-controls="panel-convert" id="tab-convert">Unit Converter</button>
-              </div>
-              <span class="workbench__meta">Runs locally</span>
-            </div>
-
-            <div class="workbench__body">
-              <div class="workbench__panel" id="panel-textsy" role="tabpanel" aria-labelledby="tab-textsy">
-                <label class="workbench__label" for="preview-text">Try text transform</label>
-                <input class="workbench__input" id="preview-text" type="text" value="Privacy-first browser tools" maxlength="80">
-                <div class="workbench__rows">
-                  <div class="workbench__row">
-                    <span class="workbench__key">kebab-case</span>
-                    <span class="workbench__val" id="out-kebab">privacy-first-browser-tools</span>
-                  </div>
-                  <div class="workbench__row">
-                    <span class="workbench__key">UPPERCASE</span>
-                    <span class="workbench__val" id="out-upper">PRIVACY-FIRST BROWSER TOOLS</span>
-                  </div>
-                  <div class="workbench__row">
-                    <span class="workbench__key">Characters</span>
-                    <span class="workbench__val" id="out-chars">27</span>
-                  </div>
-                </div>
-                <div class="workbench__footer">
-                  <span class="workbench__status">Zero network calls</span>
-                  <a class="workbench__open" href="https://text.kpruthvi.com" target="_blank" rel="noopener noreferrer">Open Textsy</a>
-                </div>
-              </div>
-
-              <div class="workbench__panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
-                <label class="workbench__label" for="preview-number">Kilometers to convert</label>
-                <input class="workbench__input" id="preview-number" type="number" value="100" step="any">
-                <div class="workbench__rows">
-                  <div class="workbench__row">
-                    <span class="workbench__key">Miles</span>
-                    <span class="workbench__val" id="out-miles">62.14 mi</span>
-                  </div>
-                  <div class="workbench__row">
-                    <span class="workbench__key">Meters</span>
-                    <span class="workbench__val" id="out-meters">100,000 m</span>
-                  </div>
-                  <div class="workbench__row">
-                    <span class="workbench__key">Nautical miles</span>
-                    <span class="workbench__val" id="out-nautical">54.00 nmi</span>
-                  </div>
-                </div>
-                <div class="workbench__footer">
-                  <span class="workbench__status">Works offline</span>
-                  <a class="workbench__open" href="https://convert.kpruthvi.com" target="_blank" rel="noopener noreferrer">Open Unit Converter</a>
-                </div>
-              </div>
-            </div>
+        <div class="hero__content">
+          <p class="hero__role">Pega Architect &amp; Browser Tool Builder</p>
+          <h1 class="hero__name">Pruthvi Kauticwar</h1>
+          <p class="hero__bio">
+            Architecting KYC compliance platforms for European banks by day. Building fast, privacy-first browser tools by night.
+          </p>
+          <div class="hero__ctas">
+            <a href="https://portfolio.kpruthvi.com" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              View Portfolio
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
+            <a href="#builds" class="btn btn--secondary">Explore Tools</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Builds Section -->
+    <!-- Builds Section (Unified Tools + Live Previews) -->
     <section class="section section--alt" id="builds">
       <div class="container">
         <div class="section__header">
           <h2 class="section__title">Browser Tools</h2>
-          <p class="section__sub">No accounts, no tracking, everything runs on your device</p>
+          <p class="section__sub">Try them right here—no accounts, no tracking, everything runs on your device</p>
         </div>
-        <div class="builds__grid" id="builds-grid"></div>
+        <div class="builds__grid">
+          <article class="build-card">
+            <div class="build-card__top">
+              <div class="build-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <polyline points="4 7 4 4 20 4 20 7" />
+                  <line x1="9" y1="20" x2="15" y2="20" />
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="build-card__title">Textsy</h3>
+                <p class="build-card__desc">Transform text instantly. Case conversion, encoding, formatting, and cleanup in one place.</p>
+              </div>
+            </div>
+
+            <div class="build-card__preview">
+              <label class="workbench__label" for="preview-text">Try text transform</label>
+              <input class="workbench__input" id="preview-text" type="text" value="Privacy-first browser tools" maxlength="80">
+              <div class="workbench__rows">
+                <div class="workbench__row">
+                  <span class="workbench__key">kebab-case</span>
+                  <span class="workbench__val" id="out-kebab">privacy-first-browser-tools</span>
+                </div>
+                <div class="workbench__row">
+                  <span class="workbench__key">UPPERCASE</span>
+                  <span class="workbench__val" id="out-upper">PRIVACY-FIRST BROWSER TOOLS</span>
+                </div>
+                <div class="workbench__row">
+                  <span class="workbench__key">Characters</span>
+                  <span class="workbench__val" id="out-chars">27</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="build-card__footer">
+              <span class="build-card__host">text.kpruthvi.com</span>
+              <a class="build-card__cta" href="https://text.kpruthvi.com" target="_blank" rel="noopener noreferrer">
+                Open Textsy
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card__top">
+              <div class="build-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M17 1l4 4-4 4" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <path d="M7 23l-4-4 4-4" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="build-card__title">Unit Converter</h3>
+                <p class="build-card__desc">Convert between 150+ units instantly. Length, weight, temperature, currency, and more.</p>
+              </div>
+            </div>
+
+            <div class="build-card__preview">
+              <label class="workbench__label" for="preview-number">Kilometers to convert</label>
+              <input class="workbench__input" id="preview-number" type="number" value="100" step="any">
+              <div class="workbench__rows">
+                <div class="workbench__row">
+                  <span class="workbench__key">Miles</span>
+                  <span class="workbench__val" id="out-miles">62.14 mi</span>
+                </div>
+                <div class="workbench__row">
+                  <span class="workbench__key">Meters</span>
+                  <span class="workbench__val" id="out-meters">100,000 m</span>
+                </div>
+                <div class="workbench__row">
+                  <span class="workbench__key">Nautical miles</span>
+                  <span class="workbench__val" id="out-nautical">54.00 nmi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="build-card__footer">
+              <span class="build-card__host">convert.kpruthvi.com</span>
+              <a class="build-card__cta" href="https://convert.kpruthvi.com" target="_blank" rel="noopener noreferrer">
+                Open Unit Converter
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1048,62 +992,6 @@
   </footer>
 
   <script>
-    const tools = [
-      {
-        name: 'Textsy',
-        desc: 'Transform text instantly. Case conversion, encoding, formatting, and cleanup in one place.',
-        url: 'https://text.kpruthvi.com',
-        host: 'text.kpruthvi.com',
-        icon: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>'
-      },
-      {
-        name: 'Unit Converter',
-        desc: 'Convert between 150+ units instantly. Length, weight, temperature, currency, and more.',
-        url: 'https://convert.kpruthvi.com',
-        host: 'convert.kpruthvi.com',
-        icon: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'
-      }
-    ];
-
-    const grid = document.getElementById('builds-grid');
-    grid.innerHTML = tools.map((tool) => `
-      <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="build-card">
-        <div class="build-card__top">
-          <div class="build-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              ${tool.icon}
-            </svg>
-          </div>
-          <div>
-            <h3 class="build-card__title">${tool.name}</h3>
-            <p class="build-card__desc">${tool.desc}</p>
-          </div>
-        </div>
-        <div class="build-card__footer">
-          <span class="build-card__host">${tool.host}</span>
-          <span class="build-card__cta">
-            Open tool
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
-      </a>
-    `).join('');
-
-    // Interactive Hero Workbench
-    const tabs = document.querySelectorAll('.workbench__tab');
-    const panels = document.querySelectorAll('.workbench__panel');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
-        panels.forEach((p) => { p.hidden = true; });
-        tab.setAttribute('aria-selected', 'true');
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = false;
-      });
-    });
-
     const previewText = document.getElementById('preview-text');
     const outKebab = document.getElementById('out-kebab');
     const outUpper = document.getElementById('out-upper');
